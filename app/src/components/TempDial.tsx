@@ -47,6 +47,8 @@ interface TempDialProps {
   /** label under the temperature, e.g. "Boost +5°" */
   modeLabel?: string;
   effectiveTempDisplay?: number;
+  /** estimated seconds until setpoint, shown while heating */
+  etaSeconds?: number | null;
   onCommit: (tempC: number) => void;
 }
 
@@ -59,6 +61,7 @@ export function TempDial({
   isHitInProgress,
   modeLabel,
   effectiveTempDisplay,
+  etaSeconds,
   onCommit,
 }: TempDialProps) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -115,6 +118,25 @@ export function TempDial({
     setDragTempC(null);
   };
 
+  const onKeyDown = (e: React.KeyboardEvent<SVGSVGElement>) => {
+    const steps: Record<string, number> = {
+      ArrowUp: 1,
+      ArrowRight: 1,
+      ArrowDown: -1,
+      ArrowLeft: -1,
+      PageUp: 5,
+      PageDown: -5,
+    };
+    let next: number | null = null;
+    if (e.key in steps) next = clampTempC(shownTargetC + steps[e.key]);
+    else if (e.key === "Home") next = TEMP_MIN_C;
+    else if (e.key === "End") next = TEMP_MAX_C;
+    if (next != null) {
+      e.preventDefault();
+      onCommit(next);
+    }
+  };
+
   /* ── ticks ── */
   const ticks = Array.from({ length: 28 }, (_, i) => {
     const deg = START_DEG + (SWEEP_DEG / 27) * i;
@@ -142,7 +164,10 @@ export function TempDial({
     dragTempC != null
       ? "release to set"
       : isHeating && currentTempC != null
-        ? `set ${effectiveTempDisplay ?? toDisplay(shownTargetC)}°`
+        ? `set ${effectiveTempDisplay ?? toDisplay(shownTargetC)}°` +
+          (!setpointReached && etaSeconds != null && etaSeconds > 2
+            ? ` · ~${etaSeconds}s`
+            : "")
         : "set temperature";
 
   return (
@@ -155,6 +180,8 @@ export function TempDial({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onKeyDown={onKeyDown}
+        tabIndex={0}
         role="slider"
         aria-label="Target temperature"
         aria-valuemin={toDisplay(TEMP_MIN_C)}

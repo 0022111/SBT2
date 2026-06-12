@@ -2,8 +2,21 @@ import { useMemo, useState } from "react";
 import { useDevice } from "../providers/deviceContext";
 import { computeStats, type SessionRecord } from "../core/sessions";
 import { celsiusToF } from "../core/protocol";
-import { TrashIcon } from "./Icons";
+import { TrashIcon, SaveIcon } from "./Icons";
 import "./StatsScreen.css";
+
+function exportSessions(sessions: SessionRecord[]) {
+  const blob = new Blob(
+    [JSON.stringify({ app: "SBT2", version: 2, sessions }, null, 2)],
+    { type: "application/json" }
+  );
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `sbt2-sessions-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 const fmtDuration = (ms: number): string => {
   const mins = Math.round(ms / 60000);
@@ -150,21 +163,30 @@ export function StatsScreen() {
         </div>
       </div>
 
-      <button
-        className={`btn ${confirmClear ? "btn--danger" : "btn--ghost"} stats__clear`}
-        onClick={() => {
-          if (confirmClear) {
-            clearHistory();
-            setConfirmClear(false);
-          } else {
-            setConfirmClear(true);
-            setTimeout(() => setConfirmClear(false), 3000);
-          }
-        }}
-      >
-        <TrashIcon size={16} />
-        {confirmClear ? "Tap again to erase history" : "Clear history"}
-      </button>
+      <div className="stats__actions">
+        <button
+          className="btn btn--ghost stats__action-btn"
+          onClick={() => exportSessions(sessions)}
+        >
+          <SaveIcon size={16} />
+          Export JSON
+        </button>
+        <button
+          className={`btn ${confirmClear ? "btn--danger" : "btn--ghost"} stats__action-btn`}
+          onClick={() => {
+            if (confirmClear) {
+              clearHistory();
+              setConfirmClear(false);
+            } else {
+              setConfirmClear(true);
+              setTimeout(() => setConfirmClear(false), 3000);
+            }
+          }}
+        >
+          <TrashIcon size={16} />
+          {confirmClear ? "Tap again to erase" : "Clear history"}
+        </button>
+      </div>
     </div>
   );
 }

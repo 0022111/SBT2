@@ -165,8 +165,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.stats__clear {
-  align-self: center;
+.stats__actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stats__action-btn {
   font-size: 0.8rem;
-  padding: 10px 22px;
+  padding: 10px 20px;
 }

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useDevice } from "../providers/deviceContext";
 import { HeaterMode, heatHue } from "../core/protocol";
 import { TempDial } from "./TempDial";
+import { TempTrace } from "./TempTrace";
+import { FlowPanel } from "./FlowPanel";
 import {
   PowerIcon,
   PlusIcon,
@@ -36,6 +38,8 @@ export function SessionScreen() {
     displaySuperBoostDelta,
     effectiveTemp,
     liveSession,
+    trace,
+    etaSeconds,
     setTargetTemp,
     setBoostTemp,
     setSuperBoostTemp,
@@ -97,6 +101,7 @@ export function SessionScreen() {
         isHitInProgress={status.isHitInProgress}
         modeLabel={modeLabel}
         effectiveTempDisplay={effectiveTemp}
+        etaSeconds={etaSeconds}
         onCommit={setTargetTemp}
       />
 
@@ -161,6 +166,9 @@ export function SessionScreen() {
         )}
       </div>
 
+      {/* temperature trace */}
+      {status.isHeating && <TempTrace trace={trace} isCelsius={isCelsius} />}
+
       {/* boost modes */}
       <div className="session__modes">
         {(
@@ -219,6 +227,9 @@ export function SessionScreen() {
           );
         })}
       </div>
+
+      {/* guided flows */}
+      <FlowPanel />
     </div>
   );
 }

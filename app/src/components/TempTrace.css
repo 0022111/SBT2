@@ -1,0 +1,45 @@
+.trace {
+  padding: 10px 12px 8px;
+}
+
+.trace__svg {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+
+.trace__target {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.trace__current {
+  fill: none;
+  stroke: var(--heat);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px var(--heat-glow));
+}
+
+.trace__dot {
+  fill: var(--heat-strong);
+  filter: drop-shadow(0 0 6px var(--heat-glow));
+}
+
+.trace__legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.trace__legend-item--current { color: var(--heat-strong); }
+
+.trace__legend-window { margin-left: auto; }

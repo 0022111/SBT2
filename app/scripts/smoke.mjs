@@ -93,6 +93,21 @@ try {
   check("session strip is live", await page.isVisible(".session__live-item"));
   await page.screenshot({ path: SHOTS + "03-session-heating.png" });
 
+  check("temperature trace renders while heating", await page.isVisible(".trace"));
+
+  /* guided flow */
+  await page.click(".flow__chip:has-text('Stairway')");
+  await page.waitForTimeout(700);
+  check("flow activates with progress strip", await page.isVisible(".flow__status"));
+  const subline = await page.textContent(".dial__subline");
+  check("flow sets its start temperature", subline?.includes("175") ?? false, subline?.trim());
+  await page.click(".flow__chip--gear");
+  check("custom flow editor opens", await page.isVisible(".flow__editor"));
+  await page.click(".flow__chip--gear");
+  await page.click(".flow__stop");
+  await page.waitForTimeout(300);
+  check("flow stops on demand", !(await page.isVisible(".flow__status")));
+
   /* boost mode */
   await page.click("text=Super Boost");
   await page.waitForTimeout(700);
@@ -152,6 +167,7 @@ try {
   check("stats totals computed from seeded history", Number(totalHits) >= 25, `${totalHits} hits`);
   check("7-day chart renders", await page.isVisible(".stats__chart"));
   check("recent sessions list renders", (await page.locator(".stats__session-row").count()) >= 5);
+  check("export button present", await page.isVisible("text=Export JSON"));
   await page.screenshot({ path: SHOTS + "05-stats.png" });
 
   /* ── settings ── */

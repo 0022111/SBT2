@@ -1,0 +1,123 @@
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fade-in 300ms var(--ease-out);
+}
+
+.presets__hint {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  padding: 0 4px;
+}
+
+.presets__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.preset {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 180ms, background 180ms, transform 120ms var(--ease-out);
+  text-align: left;
+}
+
+.preset:hover { background: var(--card-strong); }
+.preset:active { transform: scale(0.97); }
+
+.preset--active {
+  border-color: var(--ember);
+  background: var(--ember-soft);
+}
+
+.preset__icon { font-size: 1.3rem; line-height: 1; }
+
+.preset__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.preset__temp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.preset__deltas {
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.preset__applied {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--ember);
+}
+
+.preset__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--text-faint);
+  background: rgba(255, 255, 255, 0.06);
+  transition: color 140ms, background 140ms;
+}
+
+.preset__remove:hover { color: var(--bad); background: var(--bad-soft); }
+
+.preset--add {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-dim);
+  border-style: dashed;
+  min-height: 120px;
+}
+
+.preset--form { gap: 10px; }
+
+.preset__input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text);
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.preset__input:focus { border-color: var(--ember); }
+
+.preset__form-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.preset__form-btn {
+  flex: 1;
+  padding: 9px 0;
+  font-size: 0.8rem;
+}

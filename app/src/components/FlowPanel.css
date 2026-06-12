@@ -1,0 +1,175 @@
+.flow {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flow__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.flow__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.flow__hint {
+  font-size: 0.7rem;
+  color: var(--text-faint);
+}
+
+.flow__chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.flow__chips::-webkit-scrollbar { display: none; }
+
+.flow__chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  white-space: nowrap;
+  transition: border-color 160ms, background 160ms;
+  flex-shrink: 0;
+}
+
+.flow__chip:hover { background: var(--card-strong); }
+
+.flow__chip--active {
+  border-color: var(--ember);
+  background: var(--ember-soft);
+}
+
+.flow__chip-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.flow__chip--active .flow__chip-name { color: var(--ember); }
+
+.flow__chip-desc {
+  font-size: 0.64rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.flow__chip--gear {
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  padding: 8px 10px;
+}
+
+/* editor */
+
+.flow__editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.flow-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flow-stepper__label {
+  font-size: 0.66rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.flow-stepper__controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.flow-stepper__controls button {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.flow-stepper__controls button:hover {
+  background: var(--card-strong);
+  color: var(--text);
+}
+
+.flow-stepper__value {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* active status */
+
+.flow__status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flow__levels {
+  display: flex;
+  gap: 3px;
+}
+
+.flow__level {
+  width: 14px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.flow__level--done {
+  background: var(--ember);
+  box-shadow: 0 0 6px rgba(255, 138, 42, 0.5);
+}
+
+.flow__status-text {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+}
+
+.flow__stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-faint);
+}
+
+.flow__stop:hover { color: var(--bad); background: var(--bad-soft); }

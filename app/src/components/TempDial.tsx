@@ -5,6 +5,7 @@ import {
   celsiusToF,
   clampTempC,
 } from "../core/protocol";
+import { tempZone, ZONE_BOUNDARIES_C } from "../core/extraction";
 import "./TempDial.css";
 
 /**
@@ -160,15 +161,14 @@ export function TempDial({
     isHeating && currentTempC != null && dragTempC == null
       ? toDisplay(currentTempC)
       : toDisplay(shownTargetC);
+  const zone = tempZone(shownTargetC);
   const subline =
-    dragTempC != null
-      ? "release to set"
-      : isHeating && currentTempC != null
-        ? `set ${effectiveTempDisplay ?? toDisplay(shownTargetC)}°` +
-          (!setpointReached && etaSeconds != null && etaSeconds > 2
-            ? ` · ~${etaSeconds}s`
-            : "")
-        : "set temperature";
+    isHeating && currentTempC != null && dragTempC == null
+      ? `set ${effectiveTempDisplay ?? toDisplay(shownTargetC)}°` +
+        (!setpointReached && etaSeconds != null && etaSeconds > 2
+          ? ` · ~${etaSeconds}s`
+          : "")
+      : `${zone.name} — ${zone.blurb}`;
 
   return (
     <div className={stateClass}>
@@ -210,6 +210,13 @@ export function TempDial({
             d={arcPath(START_DEG, START_DEG + SWEEP_DEG * currentFrac)}
           />
         )}
+
+        {/* temperature zone boundaries (flavor / balanced / potent) */}
+        {ZONE_BOUNDARIES_C.map((c) => {
+          const deg = START_DEG + SWEEP_DEG * tempToFrac(c);
+          const p = polar(deg);
+          return <circle key={c} className="dial__zone-dot" cx={p.x} cy={p.y} r="2.5" />;
+        })}
 
         {/* setpoint marker line */}
         <line

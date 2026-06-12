@@ -28,6 +28,8 @@ export function SettingsScreen() {
   const { deviceInfo, isDemo, disconnect } = useBluetooth();
   const {
     status,
+    bowl,
+    setBowlSize,
     setIsCelsius,
     setAutoShutdownTimer,
     setChargeCurrentOptimization,
@@ -132,6 +134,26 @@ export function SettingsScreen() {
       {/* app */}
       <div className="card settings__group">
         <h3 className="settings__group-title">App</h3>
+
+        <div className="settings__row">
+          <div className="settings__row-text">
+            <span>Bowl size</span>
+            <span className="settings__row-sub">
+              Calibrates the extraction estimate to how much you pack
+            </span>
+          </div>
+          <div className="seg settings__unit-seg">
+            {(["S", "M", "L"] as const).map((size) => (
+              <button
+                key={size}
+                className={`seg__opt ${bowl.size === size ? "seg__opt--active" : ""}`}
+                onClick={() => setBowlSize(size)}
+              >
+                {size}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {wakeLock.supported && (
           <div className="settings__row">

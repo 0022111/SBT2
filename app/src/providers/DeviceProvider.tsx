@@ -3,6 +3,7 @@ import { useDeviceStatus } from "../hooks/useDeviceStatus";
 import { useSessionTracker } from "../hooks/useSessionTracker";
 import { useFlow } from "../hooks/useFlow";
 import { useTempTrace } from "../hooks/useTempTrace";
+import { useBowl } from "../hooks/useBowl";
 import { useDrawHaptics } from "../hooks/useDrawHaptics";
 import { useBluetooth } from "./bluetoothContext";
 import { DeviceContext } from "./deviceContext";
@@ -30,6 +31,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
     setHeaterMode: device.setHeaterMode,
   });
   const tempTrace = useTempTrace(device.status, device.effectiveTempC);
+  const bowl = useBowl(device.status, device.effectiveTempC, isDemo);
   useDrawHaptics(device.status);
 
   // a manual setpoint change (dial, ± buttons, presets) cancels a running
@@ -46,7 +48,7 @@ export function DeviceProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <DeviceContext.Provider
-      value={{ ...device, ...tracker, ...flow, ...tempTrace, setTargetTemp }}
+      value={{ ...device, ...tracker, ...flow, ...tempTrace, ...bowl, setTargetTemp }}
     >
       {children}
     </DeviceContext.Provider>

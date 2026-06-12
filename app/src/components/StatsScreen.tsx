@@ -64,11 +64,16 @@ function BarChart({
 }
 
 export function StatsScreen() {
-  const { sessions, isCelsius, clearHistory } = useDevice();
+  const { sessions, isCelsius, clearHistory, bowl, bowlHistory } = useDevice();
   const [confirmClear, setConfirmClear] = useState(false);
 
   const stats = useMemo(() => computeStats(sessions), [sessions]);
   const fmtTemp = (c: number) => (isCelsius ? c : celsiusToF(c));
+
+  const today = new Date().toDateString();
+  const bowlsToday =
+    bowlHistory.filter((b) => new Date(b.endedAt).toDateString() === today)
+      .length + (bowl.extracted >= 0.05 ? 1 : 0);
 
   const recent = useMemo(
     () => [...sessions].sort((a, b) => b.startedAt - a.startedAt).slice(0, 8),
@@ -103,12 +108,14 @@ export function StatsScreen() {
           <span className="stats__tile-label">avg draw</span>
         </div>
         <div className="card stats__tile">
-          <span className="stats__tile-value">{stats.totalSessions}</span>
-          <span className="stats__tile-label">sessions</span>
+          <span className="stats__tile-value">{bowlsToday}</span>
+          <span className="stats__tile-label">
+            {bowlsToday === 1 ? "bowl today" : "bowls today"}
+          </span>
         </div>
         <div className="card stats__tile">
-          <span className="stats__tile-value">{stats.totalHits}</span>
-          <span className="stats__tile-label">total hits</span>
+          <span className="stats__tile-value">{stats.totalSessions}</span>
+          <span className="stats__tile-label">sessions</span>
         </div>
       </div>
 

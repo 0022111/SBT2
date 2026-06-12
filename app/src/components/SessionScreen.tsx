@@ -4,6 +4,7 @@ import { HeaterMode, heatHue } from "../core/protocol";
 import { TempDial } from "./TempDial";
 import { TempTrace } from "./TempTrace";
 import { FlowPanel } from "./FlowPanel";
+import { BowlMeter } from "./BowlMeter";
 import {
   PowerIcon,
   PlusIcon,
@@ -165,6 +166,9 @@ export function SessionScreen() {
           </span>
         )}
       </div>
+
+      {/* bowl extraction estimate */}
+      <BowlMeter />
 
       {/* temperature trace */}
       {status.isHeating && <TempTrace trace={trace} isCelsius={isCelsius} />}

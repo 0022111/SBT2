@@ -94,6 +94,8 @@ try {
   await page.screenshot({ path: SHOTS + "03-session-heating.png" });
 
   check("temperature trace renders while heating", await page.isVisible(".trace"));
+  const bowlIdle = await page.textContent(".bowl__status");
+  check("bowl meter starts fresh", bowlIdle?.includes("fresh") ?? false, bowlIdle?.trim());
 
   /* guided flow */
   await page.click(".flow__chip:has-text('Stairway')");
@@ -133,6 +135,13 @@ try {
     const hitText = await page.textContent(".session__live");
     check("session strip counted the hit", /[1-9]\s*hit/.test(hitText ?? ""), hitText?.trim());
 
+    const bowlUsed = await page.textContent(".bowl__status");
+    check("bowl meter accumulated extraction", /\d+% spent/.test(bowlUsed ?? ""), bowlUsed?.trim());
+    await page.click(".bowl__new");
+    await page.waitForTimeout(300);
+    const bowlReset = await page.textContent(".bowl__status");
+    check("new bowl resets the meter", bowlReset?.includes("fresh") ?? false, bowlReset?.trim());
+
     // heater off finalizes the session; it must appear in stats
     await page.click(".session__power");
     await page.waitForTimeout(700);
@@ -161,10 +170,11 @@ try {
   /* ── stats ── */
   await page.click(".shell__tab:has-text('Stats')");
   await page.waitForSelector(".stats__tile");
-  const totalHits = await page
-    .locator(".stats__tile:has-text('total hits') .stats__tile-value")
+  const sessionCount = await page
+    .locator(".stats__tile:has-text('sessions') .stats__tile-value")
     .textContent();
-  check("stats totals computed from seeded history", Number(totalHits) >= 25, `${totalHits} hits`);
+  check("stats totals computed from seeded history", Number(sessionCount) >= 5, `${sessionCount} sessions`);
+  check("bowls-today tile renders", await page.isVisible(".stats__tile:has-text('bowl')"));
   check("7-day chart renders", await page.isVisible(".stats__chart"));
   check("recent sessions list renders", (await page.locator(".stats__session-row").count()) >= 5);
   check("export button present", await page.isVisible("text=Export JSON"));
@@ -175,6 +185,11 @@ try {
   await page.waitForSelector(".settings__group");
   await page.click(".settings__unit-seg .seg__opt:has-text('°F')");
   await page.waitForTimeout(800);
+  await page.click(".seg__opt:text-is('L')");
+  check(
+    "bowl size calibration toggles",
+    await page.locator(".seg__opt--active:text-is('L')").isVisible()
+  );
   await page.screenshot({ path: SHOTS + "06-settings.png" });
 
   await page.click(".shell__tab:has-text('Session')");

@@ -44,6 +44,10 @@
   animation: pulse-soft 0.9s ease-in-out infinite;
 }
 
+.dial__zone-dot {
+  fill: rgba(255, 255, 255, 0.4);
+}
+
 .dial__target-mark {
   stroke: rgba(255, 255, 255, 0.55);
   stroke-width: 2;

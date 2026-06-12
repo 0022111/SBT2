@@ -1,10 +1,4 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useCallback,
-  useRef,
-} from "react";
+import React, { useState, useCallback, useRef } from "react";
 import {
   ConnectionState,
   DeviceType,
@@ -13,36 +7,13 @@ import {
 } from "../utils/uuids";
 import { bluetoothQueue } from "../utils/bluetoothQueue";
 import { savePersistedData } from "../utils/storage";
-
-export type DeviceInfo = {
-  type: DeviceType;
-  name: string;
-  serialNumber?: string;
-  firmwareVersion?: string;
-};
-
-type DeviceCharacteristics = Record<
-  string,
-  BluetoothRemoteGATTCharacteristic | undefined
->;
-
-interface BluetoothContextValue {
-  connect: () => Promise<void>;
-  disconnect: () => Promise<void>;
-  connectionState: ConnectionState;
-  deviceInfo: DeviceInfo;
-  characteristics: DeviceCharacteristics;
-  services: {
-    volcanoState?: BluetoothRemoteGATTService;
-    volcanoControl?: BluetoothRemoteGATTService;
-    ventyVeazy?: BluetoothRemoteGATTService;
-    crafty1?: BluetoothRemoteGATTService;
-    crafty2?: BluetoothRemoteGATTService;
-    crafty3?: BluetoothRemoteGATTService;
-  };
-}
-
-const BluetoothContext = createContext<BluetoothContextValue | null>(null);
+import { DemoControlCharacteristic } from "../core/demoDevice";
+import {
+  BluetoothContext,
+  type BluetoothContextValue,
+  type DeviceInfo,
+  type DeviceCharacteristics,
+} from "./bluetoothContext";
 
 const detectDeviceType = (name: string): DeviceType => {
   if (name.includes("S&B VOLCANO")) return DeviceType.VOLCANO;
@@ -72,16 +43,24 @@ export function BluetoothProvider({ children }: { children: React.ReactNode }) {
     {}
   );
 
+  const [isDemo, setIsDemo] = useState(false);
+
   const deviceRef = useRef<BluetoothDevice | null>(null);
   const serverRef = useRef<BluetoothRemoteGATTServer | null>(null);
+  const demoRef = useRef<DemoControlCharacteristic | null>(null);
 
   const resetState = useCallback(() => {
     setConnectionState(ConnectionState.NOT_CONNECTED);
     setDeviceInfo({ type: DeviceType.UNKNOWN, name: "" });
     setCharacteristics({});
     setServices({});
+    setIsDemo(false);
     serverRef.current = null;
     deviceRef.current = null;
+    if (demoRef.current) {
+      demoRef.current.destroy();
+      demoRef.current = null;
+    }
   }, []);
 
   const handleDisconnect = useCallback(() => {
@@ -216,7 +195,23 @@ export function BluetoothProvider({ children }: { children: React.ReactNode }) {
     connectToCrafty,
   ]);
 
+  const connectDemo = useCallback(() => {
+    const demo = new DemoControlCharacteristic();
+    demoRef.current = demo;
+    demo.startNotifications();
+    setIsDemo(true);
+    setDeviceInfo({ type: DeviceType.VENTY, name: "VENTY" });
+    setCharacteristics({
+      control: demo as unknown as BluetoothRemoteGATTCharacteristic,
+    });
+    setConnectionState(ConnectionState.CONNECTED);
+  }, []);
+
   const disconnect = useCallback(async () => {
+    if (demoRef.current) {
+      resetState();
+      return;
+    }
     if (characteristics.control) {
       try {
         await characteristics.control.stopNotifications();
@@ -244,9 +239,11 @@ export function BluetoothProvider({ children }: { children: React.ReactNode }) {
     <BluetoothContext.Provider
       value={{
         connect,
+        connectDemo,
         disconnect,
         connectionState,
         deviceInfo,
+        isDemo,
         characteristics,
         services,
       }}
@@ -254,11 +251,4 @@ export function BluetoothProvider({ children }: { children: React.ReactNode }) {
       {children}
     </BluetoothContext.Provider>
   );
-}
-
-export function useBluetooth() {
-  const ctx = useContext(BluetoothContext);
-  if (!ctx)
-    throw new Error("useBluetooth must be used within BluetoothProvider");
-  return ctx;
 }

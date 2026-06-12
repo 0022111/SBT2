@@ -1,0 +1,158 @@
+.dial {
+  position: relative;
+  width: min(82vw, 330px);
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dial__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: grab;
+}
+
+.dial--dragging .dial__svg { cursor: grabbing; }
+
+.dial__tick {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.dial__tick--major { stroke: rgba(255, 255, 255, 0.32); stroke-width: 2; }
+
+.dial__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.dial__fill {
+  fill: none;
+  stroke: var(--heat);
+  stroke-width: 16;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--heat-glow));
+  transition: stroke 400ms;
+}
+
+.dial--hit .dial__fill {
+  animation: pulse-soft 0.9s ease-in-out infinite;
+}
+
+.dial__target-mark {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.dial__handle {
+  fill: #fff;
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  transition: r 120ms var(--ease-spring);
+}
+
+.dial--dragging .dial__handle { r: 13; }
+
+.dial__handle-halo {
+  fill: hsl(var(--heat-hue) 90% 58% / 0.0);
+  transition: fill 160ms;
+}
+
+.dial--dragging .dial__handle-halo { fill: var(--heat-soft); }
+
+.dial__range-label {
+  fill: var(--text-faint);
+  font-family: var(--font-display);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* ── center readout ── */
+
+.dial__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  gap: 2px;
+}
+
+.dial__value-row {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.dial__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(56px, 17vw, 72px);
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  transition: color 300ms;
+}
+
+.dial--heating .dial__value {
+  color: var(--heat-strong);
+  text-shadow: 0 0 28px var(--heat-glow);
+}
+
+.dial__unit {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+.dial__subline {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.dial__mode {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--heat-strong);
+}
+
+.dial__badge {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+}
+
+.dial__badge--heating {
+  color: var(--warn);
+  background: rgba(245, 192, 68, 0.12);
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+.dial__badge--ready {
+  color: var(--good);
+  background: rgba(81, 217, 139, 0.12);
+}
+
+.dial__badge--hit {
+  color: #fff;
+  background: var(--heat);
+  box-shadow: 0 0 18px var(--heat-glow);
+  animation: pulse-soft 0.9s ease-in-out infinite;
+}

@@ -1,13 +1,18 @@
-import { useBluetooth } from "./providers/BluetoothProvider";
+import { useBluetooth } from "./providers/bluetoothContext";
+import { DeviceProvider } from "./providers/DeviceProvider";
 import { ConnectionState } from "./utils/uuids";
 import { ConnectScreen } from "./components/ConnectScreen";
-import { Dashboard } from "./components/Dashboard";
+import { Shell } from "./components/Shell";
 
 function App() {
   const { connectionState } = useBluetooth();
 
   if (connectionState === ConnectionState.CONNECTED) {
-    return <Dashboard />;
+    return (
+      <DeviceProvider>
+        <Shell />
+      </DeviceProvider>
+    );
   }
 
   return <ConnectScreen />;

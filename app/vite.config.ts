@@ -9,11 +9,12 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "SBT2 - Device Controller",
+        name: "SBT2 — Session Companion",
         short_name: "SBT2",
-        description: "BLE controller for Storz & Bickel devices",
-        theme_color: "#0a0a0f",
-        background_color: "#0a0a0f",
+        description:
+          "Session companion for Storz & Bickel vaporizers — control, presets, and session stats over Web Bluetooth",
+        theme_color: "#0c0a09",
+        background_color: "#0c0a09",
         display: "standalone",
         orientation: "portrait",
         icons: [
